@@ -22,11 +22,7 @@
 ## Demo
 
 <div align="center">
-<table><tr><td width="360">
-
-https://github.com/user-attachments/assets/e6d368a4-0b2d-4969-87e6-4ff7271ec2bd
-
-</td></tr></table>
+<table><tr><td width="360">https://github.com/user-attachments/assets/63ca15c7-5d28-485d-8923-7500a31abc50</td></tr></table>
 </div>
 
 > 🗣️ *"Open YouTube and search Michael Jackson and play the first video."*<br>
