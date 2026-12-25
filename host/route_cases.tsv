@@ -1,0 +1,40 @@
+# utterance<TAB>video player on screen (yes/no)<TAB>accepted answers, separated by |
+# Written before the router prompt. Do not copy these sentences into the prompt.
+hold the video for a sec	yes	media pause
+can you freeze it there	yes	media pause
+先别放了	yes	media pause
+让它停在这儿	yes	media pause
+alright keep it rolling	yes	media play
+接着看吧	yes	media play
+this one is boring, give me another	yes	media next
+这个没意思换别的	yes	media next
+go back to the one before	yes	media previous
+刚才那个再放一遍	yes	media previous|screen
+can I see this bigger	yes	media fullscreen
+把这个小屏幕撑满	yes	media fullscreen
+No, I won't see the video as the full screen	yes	media fullscreen
+Enlarge this small screen, small play video	yes	media fullscreen
+shrink it back down	yes	media exit_fullscreen
+别占满整个屏幕了	yes	media exit_fullscreen
+get rid of this advertisement	yes	media skip_ad
+广告能不能过掉	yes	media skip_ad
+take me back to the start screen	no	home
+回桌面	no	home
+I want to check the clock app	no	open Clock
+帮我把油管开一下	no	open YouTube
+看下哔哩哔哩	no	open bilibili|open 哔哩哔哩
+fire up the calculator	no	open Calculator
+play the latest news from the BBC on YouTube	no	screen
+打开时钟定一个五分钟的倒计时	no	screen
+press the next button	no	screen
+下一步	no	screen
+turn the volume of this slider to half	no	screen
+这个页面往下翻一点	no	screen
+what's the weather like on this screen	no	screen
+点一下登录	no	screen
+type hello into the search box	no	screen
+pause the download	no	screen
+so five	no	ignore
+Very	no	ignore
+嗯那个	no	ignore
+トフス	yes	ignore

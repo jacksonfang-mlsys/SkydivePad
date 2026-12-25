@@ -1,0 +1,18 @@
+# local references, scratch and device output (never published)
+refs/
+.ictl/
+evidence/
+# build output
+app/build/
+app/build-release/
+app/dist/
+app/*.log
+app/SkydivePad.xcodeproj/
+# local signing team and device id
+app/Local.xcconfig
+app/.udid
+# large binaries: fetched by app/fetch_deps.sh
+app/Models/
+app/Vendor/
+__pycache__/
+.DS_Store

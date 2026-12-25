@@ -1,0 +1,18 @@
+SkydivePad
+Licensed under the Apache License, Version 2.0.
+
+Acknowledgements
+- MiniSkydive (https://github.com/MiG-NJU/MiniSkydive, Apache-2.0): the in-app model setup
+  (Base URL / Model ID / API Key) and the one-line action grammar follow its design. No source code copied.
+- WebDriverAgent (https://github.com/appium/WebDriverAgent, BSD-3-Clause): its published class dumps
+  of Apple's XCTest automation frameworks were the reference for the selectors called in app/Sources/SDEngine.m.
+
+Bundled in the release downloads (not in this repository's source tree)
+- sherpa-onnx (https://github.com/k2-fsa/sherpa-onnx, Apache-2.0), built for iOS as a static library.
+- ONNX Runtime (https://github.com/microsoft/onnxruntime, MIT).
+- SenseVoice-Small speech model (https://github.com/FunAudioLLM/SenseVoice), as packaged by sherpa-onnx;
+  distributed under its own model license.
+- Silero VAD (https://github.com/snakers4/silero-vad, MIT).
+
+Tools used by host/ as separate programs, not bundled
+- iphone-control (https://github.com/Derrors/iphone-control, MIT).

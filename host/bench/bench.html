@@ -1,0 +1,63 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SkydivePad Bench</title>
+<style>
+body{font:17px -apple-system,sans-serif;margin:20px 28px;background:#fafaf7;color:#1c1c1e}
+h1{font-size:22px;margin:0 0 4px} .sub{color:#666;margin-bottom:14px}
+.card{background:#fff;border:1px solid #ddd;border-radius:12px;padding:14px 16px;margin:12px 0}
+button{font:inherit;padding:9px 16px;border-radius:9px;border:1.5px solid #333;background:#fff;color:#06c;margin:4px 6px 4px 0}
+button.icon{padding:8px 10px;line-height:0} input[type=text],select{font:inherit;padding:9px 10px;border:1.5px solid #888;border-radius:8px;width:320px}
+label{display:inline-block;min-width:90px} .row{margin:8px 0} #banner{background:#fde68a;border-radius:10px;padding:10px 14px;display:flex;justify-content:space-between;align-items:center}
+#banner button{padding:0;width:26px;height:26px;border-radius:13px;font-size:14px;margin:0}
+.tabs button.on{background:#06c;color:#fff} .item{padding:12px;border-bottom:1px solid #eee;color:#06c}
+input[type=checkbox]{width:22px;height:22px;vertical-align:middle}
+</style></head><body>
+<div id="banner"><span>Welcome! This banner can be dismissed.</span><button id="closeb" aria-label="close">✕</button></div>
+<h1>SkydivePad Bench</h1><div class="sub">Synthetic page for automated tests. Secret code: <b id="code"></b></div>
+<div class="card" id="c-actions"></div>
+<div class="card"><div id="icons"></div></div>
+<div class="card">
+ <div class="row"><label>Name</label><input type="text" id="name" placeholder="Name"></div>
+ <div class="row"><label>Email</label><input type="text" id="email" placeholder="Email" autocapitalize="off" autocorrect="off"></div>
+ <div class="row"><label>Color</label><select id="color"><option value="">Pick one</option><option value="red">Red</option><option value="green">Green</option><option value="blue">Blue</option><option value="purple">Purple</option></select></div>
+ <div class="row"><input type="checkbox" id="notif"> <span>Enable notifications</span></div>
+ <div class="row"><input type="checkbox" id="agree"> <span>I agree</span></div>
+ <div class="row"><button id="submit">Submit</button> <span id="subres"></span></div>
+</div>
+<div class="card"><span>Counter: <b id="cnt">0</b></span> <button id="minus">−</button><button id="plus">+</button></div>
+<div class="card"><div class="tabs"><button id="tab-basic" class="on">Basic</button><button id="tab-adv">Advanced</button></div>
+ <div id="p-basic" class="row">Basic settings have nothing to change.</div>
+ <div id="p-adv" class="row" style="display:none"><input type="checkbox" id="dark"> <span>Dark mode</span> &nbsp; <input type="checkbox" id="beta"> <span>Beta features</span></div></div>
+<div class="card"><b>Items</b><div id="list"></div></div>
+<script>
+const q=new URLSearchParams(location.search), run=q.get('run')||'manual', task=q.get('task')||'';
+let seed=parseInt(q.get('seed')||'1'); function rnd(){seed=(seed*1103515245+12345)&0x7fffffff;return seed/0x7fffffff}
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(rnd()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+const S={run,task,code:String(1000+Math.floor(rnd()*9000)),events:[],name:'',email:'',color:'',notif:false,agree:false,dark:false,beta:false,counter:0,banner:true,submitted:null,tab:'basic',loaded:Date.now()};
+const $=id=>document.getElementById(id);
+function post(){if(document.visibilityState!=='visible')return;S.seq=(S.seq||0)+1;fetch('/state?run='+encodeURIComponent(run),{method:'POST',body:JSON.stringify(S)}).catch(()=>{})}
+function ev(e){S.events.push(e);post()}
+document.addEventListener('click',e=>{const t=e.target.closest('button.icon,.item,#c-actions button');if(t){t.style.background='#bbf7d0';t.style.outline='3px solid #16a34a'}},true);
+$('code').textContent=S.code;
+if(task==='replace'){ $('name').value='Alice'; S.name='Alice' }
+const acts=shuffle([['save','Save'],['cancel','Cancel'],['del1','Delete draft 1'],['del2','Delete draft 2'],['del3','Delete draft 3'],['share','Share']]);
+for(const [id,t] of acts){const b=document.createElement('button');b.textContent=t;b.onclick=()=>ev('click:'+id);$('c-actions').appendChild(b)}
+const svg={star:'<polygon points="14,2 17.5,10 26,10.5 19.5,16 21.5,25 14,20 6.5,25 8.5,16 2,10.5 10.5,10" fill="#f5a524"/>',
+ heart:'<path d="M14 25 C2 16 2 6 9 5 C12 5 14 8 14 8 C14 8 16 5 19 5 C26 6 26 16 14 25Z" fill="#e5484d"/>',
+ bell:'<path d="M14 3 C9 3 7 7 7 12 L7 17 L4 21 L24 21 L21 17 L21 12 C21 7 19 3 14 3Z M11 23 a3 3 0 0 0 6 0Z" fill="#3b82f6"/>',
+ trash:'<path d="M9 4h10v3h5v2H4V7h5z M7 11h14l-1 14H8z" fill="#555"/>'};
+for(const k of shuffle(Object.keys(svg))){const b=document.createElement('button');b.className='icon';b.innerHTML='<svg width="28" height="28" viewBox="0 0 28 28">'+svg[k]+'</svg>';b.onclick=()=>ev('click:icon-'+k);$('icons').appendChild(b)}
+for(const id of ['name','email'])$(id).addEventListener('input',e=>{S[id]=e.target.value;post()});
+$('color').onchange=e=>{S.color=e.target.value;ev('select:'+S.color)};
+for(const id of ['notif','agree','dark','beta'])$(id).onchange=e=>{S[id]=e.target.checked;ev('check:'+id+':'+S[id])};
+$('submit').onclick=()=>{S.submitted={name:S.name,email:S.email,agree:S.agree,color:S.color};$('subres').textContent='Submitted';ev('click:submit')};
+$('plus').onclick=()=>{S.counter++;$('cnt').textContent=S.counter;ev('click:plus')};
+$('minus').onclick=()=>{S.counter--;$('cnt').textContent=S.counter;ev('click:minus')};
+$('closeb').onclick=()=>{S.banner=false;$('banner').style.display='none';ev('click:closeb')};
+function tab(t){S.tab=t;$('p-basic').style.display=t==='basic'?'':'none';$('p-adv').style.display=t==='adv'?'':'none';$('tab-basic').className=t==='basic'?'on':'';$('tab-adv').className=t==='adv'?'on':'';ev('tab:'+t)}
+$('tab-basic').onclick=()=>tab('basic');$('tab-adv').onclick=()=>tab('adv');
+for(let i=1;i<=60;i++){const d=document.createElement('div');d.className='item';d.textContent='Item '+i;d.onclick=()=>ev('click:item'+i);$('list').appendChild(d)}
+post();
+// follow the server: when it hands out a new job, load that job's page
+document.addEventListener('visibilitychange',post);
+setInterval(()=>{if(document.visibilityState!=='visible')return;fetch('/current').then(r=>r.json()).then(c=>{ if(c.run && c.run!==run) location.replace(c.path) }).catch(()=>{})},350);
+</script></body></html>

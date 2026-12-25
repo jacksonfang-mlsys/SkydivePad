@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skydive iPad Test Screen</title>
+<style>
+body{font:22px -apple-system,sans-serif;margin:40px;background:#f4f1ea;color:#1c1b19}
+h1{font-size:30px}
+button{font-size:24px;padding:18px 28px;margin:10px 12px 10px 0;border-radius:14px;border:2px solid #1c1b19;background:#fff}
+input{font-size:24px;padding:14px;width:70%;border-radius:10px;border:2px solid #1c1b19}
+#status,#echo,#scroll{font-weight:600;margin:14px 0}
+.spacer{height:1600px;border-left:6px dashed #bbb;margin:20px 0;padding-left:16px;color:#888}
+</style></head><body>
+<h1>Skydive iPad Test Screen</h1>
+<p>Dedicated, non-sensitive page for GUI-control tests.</p>
+<button id="btn" onclick="n++;render()">Test Button</button>
+<button id="reset" onclick="n=0;f.value='';render()">Reset Test</button>
+<p id="status" aria-live="polite">Tap count: 0</p>
+<input id="field" aria-label="Test Field" placeholder="Type here" oninput="render()" autocapitalize="off" autocorrect="off">
+<p id="echo">Field echo: (empty)</p>
+<p id="scroll">Scroll state: top</p>
+<div class="spacer">Scroll area</div>
+<p id="bottom">Bottom marker reached</p>
+<script>
+let n=0;const f=document.getElementById('field');
+function render(){status.textContent='Tap count: '+n;echo.textContent='Field echo: '+(f.value||'(empty)')}
+const status=document.getElementById('status'),echo=document.getElementById('echo');
+addEventListener('scroll',()=>{document.getElementById('scroll').textContent='Scroll state: '+(scrollY>200?'scrolled':'top')});
+</script></body></html>
