@@ -21,9 +21,13 @@
 
 ## Demo
 
-<p align="center">
-  <a href="https://github.com/user-attachments/assets/e6d368a4-0b2d-4969-87e6-4ff7271ec2bd"><b>▶ Watch the demo (90 s, with sound)</b></a>
-</p>
+<div align="center">
+<table><tr><td width="360">
+
+https://github.com/user-attachments/assets/e6d368a4-0b2d-4969-87e6-4ff7271ec2bd
+
+</td></tr></table>
+</div>
 
 > 🗣️ *"Open YouTube and search Michael Jackson and play the first video."*<br>
 > 🗣️ *"Stop the video and start a 5 second timer."*
