@@ -22,7 +22,11 @@
 ## Demo
 
 <p align="center">
-  <a href="docs/demo.mp4"><b>▶ Watch the demo (90 s, with sound)</b></a>
+  <a href="
+
+https://github.com/user-attachments/assets/e6d368a4-0b2d-4969-87e6-4ff7271ec2bd
+
+"><b>▶ Watch the demo (90 s, with sound)</b></a>
 </p>
 
 > 🗣️ *"Open YouTube and search Michael Jackson and play the first video."*<br>
